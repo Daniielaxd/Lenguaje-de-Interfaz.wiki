@@ -157,8 +157,7 @@ Instalamos el ensamblado NASM, para esto procedemos a escribir en la terminal _*
 
 Una vez instalado nos dirigiremos al editor de texto y crearemos un nuevo archivo que contará con la extensión _**' .asm '**_. Una vez creado el archivo colocaremos las siguientes lineas de código el cual nos mostrará el mensaje de _**“Hola Mundo”**_.
 
-![image](https://user-images.githubusercontent.com/80478340/218652904-3f8eee8c-7623-4ef6-9fd4-b05d262e84cd.png)
-
+![image](https://user-images.githubusercontent.com/80478340/218655607-200e9918-af66-42a6-bcc1-957ead05ac84.png)
 
 ## Resultado
 Nos dirijimos a  la terminal y escribiremos los comandos que aparecen en la pantalla para crear el archivo ejecutable y poder mostrar nuestro “ Hola Mundo ” en pantalla.Ejecutamos el archivo que se creó y nuestro primer _**Hola Mundo**_ estará terminado y será mostrado en consola.
