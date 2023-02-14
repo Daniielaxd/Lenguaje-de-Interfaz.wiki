@@ -131,3 +131,45 @@ Para poder desplegar los mensajes en lenguaje ensamblador es preciso conocer pri
 Todos los gráficos y el texto que se muestran en el monitor se escriben en la RAM de visualización de video, para después enviarlos al monitor mediante el controlador de video.
 
 ![](https://static.wixstatic.com/media/426554_5a26356a008f42959d90243ed4191936.jpg/v1/fill/w_728,h_457,al_c,q_80,usm_0.66_1.00_0.01,enc_auto/426554_5a26356a008f42959d90243ed4191936.jpg)
+
+# Practica 1.-Configuración del entorno de programación
+
+## Resumen
+A continuación en esta práctica, se realizara la configuración del entorno de programación en el sistema de Linux. Primero aprenderemos algunos comando básicos sobre Linux para poder saber movernos en la terminal de Linux, posteriormente procederemos a instalar el editor de texto (en esta ocasión se instalo VS Code) y posteriormente instalaremos las dependencias/paquetes necesarios para programar en lenguaje ensamblador. Para comprobar que todo este funcionado correctamente, realizaremos el típico “Hola Mundo” y lo ejecutaremos en la terminal.
+
+## Objetivo
+Conocer el entorno de programación sobre Linux que estaremos trabajando en la materia y realizar la configuración necesaria para programar en lenguaje ensamblado, así como aprender a utilizar los comandos básicos de la terminal del sistema Linux.
+
+## Introducción
+La elaboración de esta práctica es con el motivo de comprender mas sobre como usar el entorno de programación para realizar las distintas prácticas. Así como también conocer como configurarlo para comenzar a hacer uso del mismo.
+
+## Metodología
+Para iniciar, instalaremos el editor de texto VS Code, para ello nos dirigirnos a la página oficial de VS Code y descargamos el archivo con la extensión ' .deb '.
+![image](https://user-images.githubusercontent.com/80478340/218647375-2d484428-47a6-47a3-a904-08a2b597c3f6.png)
+
+Posteriormente procederemos a abrir una terminal en donde se encuentra descargado el archivo y procederemos a ejecutar la siguiente línea de comando _**' sudo dpkg -i nombre_archivo.deb '**_ para poder instalar el editor de texto, nos pedirá ingresar nuestra contraseña para poder terminar con la instalación.
+
+![image](https://user-images.githubusercontent.com/80478340/218647750-d11e5f4a-ebb9-457b-9b02-8a99563da5c8.png)
+
+Instalamos el ensamblado NASM, para esto procedemos a escribir en la terminal _**“sudo apt-get install nasm”**_, nos pedirá nuestra contraseña de usuario y comenzaremos la instalación.
+
+![image](https://user-images.githubusercontent.com/80478340/218652680-46d40b53-1d80-48bb-857e-cd8dc8dadc37.png)
+
+Una vez instalado nos dirigiremos al editor de texto y crearemos un nuevo archivo que contará con la extensión _**' .asm '**_. Una vez creado el archivo colocaremos las siguientes lineas de código el cual nos mostrará el mensaje de _**“Hola Mundo”**_.
+
+![image](https://user-images.githubusercontent.com/80478340/218652904-3f8eee8c-7623-4ef6-9fd4-b05d262e84cd.png)
+
+
+## Resultado
+Nos dirijimos a  la terminal y escribiremos los comandos que aparecen en la pantalla para crear el archivo ejecutable y poder mostrar nuestro “ Hola Mundo ” en pantalla.Ejecutamos el archivo que se creó y nuestro primer _**Hola Mundo**_ estará terminado y será mostrado en consola.
+
+![image](https://user-images.githubusercontent.com/80478340/218653247-ef632f2b-2fdb-499b-a2eb-3cce9e4044e8.png)
+
+## Análisis
+La práctica fue concluida de manera exitosa, con un poco de complicaciones, pero como resultado, se logro obtener la impresión de nuestro Hola Mundo en consola y de esta manera sabemos que las configuración de nuestro entorno fue realizada de manera correcta.
+
+## Conclusiones
+El sistema operativo de Linux puede llegar a ser algo diferente a Windows, aunque Linux ofrece una comodidad mucho mas grande y es muy fácil de usar en la mayoría de acciones con la ayuda de unos simples pasos, es necesario conocer cómo manejar la terminal de manera básica,comprender el lenguaje ensamblado usando NASM y como trabajar con el código y aprender a ejecutarlo.
+
+Referencias
+Autodidacta, F. (2021, 23 de abril). Instalar NASM y hacer hola mundo en Lubuntu 18.04 [Video]. YouTube. https://www.youtube.com/watch?v=OAIlaq1oiZU&feature=youtu.be
