@@ -12,9 +12,35 @@ A continuación se explicará el funcionamiento del Medio Sumador por medio de u
 
 ## Metodología
 
+Un medio sumador es un circuito lógico digital que realiza la suma binaria de dos bits. Este circuito consta de dos entradas (A y B) y dos salidas (S y C). La salida S corresponde al resultado de la suma de los dos bits de entrada, mientras que la salida C representa el acarreo generado por la suma de los dos bits de entrada.
+
+Se han han elaborado compuertas lógicas las cuales conformaran el medio sumador. Este estara conformado por:
+
+* 2 puertas NO.
+* 3 puertas Y.
+* 1 compuerta OR.
+
+Con la ayuda de 2 palancas estaremos activando el mecanismo del medio sumador y mostrara los resultados de 'sum' y 'carry'. 
+
+Por ejemplo:
+Si activamos la palanca B, la compuerta **NOT ** invertirá la señal convirtiendo el 1 en un 0 y viceversa. 
+Posterior mente la compuerta  AND, deberá recibir ambas señales de entrada en 1 para que su salida también sea 1. 
+En la compuerta OR, su salida será de 1 siempre y cuando al menos una de sus entradas sea 1.
+
+Cuando las entradas son 0, tanto S como C serán 0. Si ambas entradas son 1, S será 0 y C será 1. Pero si una de las entradas es 0 y el otro es 1, S será 1 y C será 0.
+
+En la referencia de esta práctica se encontrara el enlace del vídeo de YouTube donde se mostrara el funcionamiento del Sumador.
+
 ## Resultados
 
 El resultado de la elaboración de esta práctica fue satisfactorio, puesto que se pudo completar el mecanismo con cada una de las compuertas que conforman el Medio Sumador. A continuación se adjunta una imagen del mecanismo del medio sumador:
+
+![image](https://user-images.githubusercontent.com/80478340/221344745-e8371e09-7f22-4171-bfb7-44dd765653e6.png)
+
+![image](https://user-images.githubusercontent.com/80478340/221345100-82f867a3-f1f3-4d01-b007-8fa9806c59ed.png)
+
+![image](https://user-images.githubusercontent.com/80478340/221345118-3f694f39-f08f-482e-9825-b969565827cc.png)
+
 
 ## Análisis
 La práctica se realizada y desarrollada con éxito,se puedo confirmar que la tabla de verdad del Medio Sumador y los mecanismo del mismo son correctos, por lo que se confirma que funcionan correctamente. 
@@ -37,7 +63,8 @@ Aprender y desarrollar de manera sencilla un “Hola Mundo” así mismo tambié
 
 ## Introducción
   
-A continuación se analizará de manera detallada el codigo del programa para comprender de una manera mas fácil el uso de registros, así como también 
+A continuación se analizará de manera detallada el código del programa para comprender de una manera mas fácil el uso de registros, así como también  imprimirá un mensaje de texto con el mensaje de “Hola Mundo”.
+
 ## Metodología
 
 ![image](https://user-images.githubusercontent.com/80478340/221340520-16c60eb0-6d56-4c8a-89a1-7bd761b62d47.png)
@@ -57,7 +84,7 @@ Se indica la longitud de nuestro mensaje que se va a imprimir.
 * **mov ecx, mensaje** 
 Se encarga de pasar el mensaje de la función.
 
-* **mov ebx, 1 **
+* **mov ebx, 1**
 Indica el mensaje que se va a mandar imprimir.
 
 * **mov eax, 4** 
@@ -78,10 +105,11 @@ Se obtiene como impresión en la consola en mensaje de “Hola Mundo”.
 ![image](https://user-images.githubusercontent.com/80478340/221341339-a37fd5c8-90b3-4976-a12f-3553bbd861ae.png)
 
 ## Análisis 
-Los resultados de esta practica fueron los esperados.
+Los resultados de esta practica fueron los esperados, ya que concluyó de buena manera y se presento el resultado esperado en primera instancia.
 
 ## Conclusiones
 Esta práctica nos permite conocer mucho mejor el funcionamiento del lenguaje ensamblado y su estructura.
+
 
 # Práctica 3 - Suma en Ensamblador
 
@@ -159,7 +187,8 @@ En esta práctica utilizaremos las operaciones que se pueden utilizar en lenguaj
 
 ![image](https://user-images.githubusercontent.com/80478340/221342885-023fe6f1-8540-4a65-baa3-ccd7f574d4d9.png)
 
-**sub **
+**sub**
+
 Se utiliza para restaurar un valor de otro en una operación aritmética. Su uso es similar a la instrucción 'add' vista anteriormente en la práctica pasada.
 
 * **sección .data**
@@ -239,7 +268,7 @@ Se almacena el valor de 3 en ax.
 Se almacena el valor de 2 en cx.
 
 * **mul cx**
-Indica que se realizara la multiplicacion de ax y cx.
+Indica que se realizara la multiplicación de ax y cx.
 
 * **add ax 48**
 Convierte el resultado de la multiplicación a representación en ASCII..
