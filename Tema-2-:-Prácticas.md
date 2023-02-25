@@ -12,6 +12,8 @@ A continuación se explicará el funcionamiento del Medio Sumador por medio de u
 
 ## Metodología
 
+[VideoMedioSumador](https://youtu.be/rGAIulW85x0)
+
 Un medio sumador es un circuito lógico digital que realiza la suma binaria de dos bits. Este circuito consta de dos entradas (A y B) y dos salidas (S y C). La salida S corresponde al resultado de la suma de los dos bits de entrada, mientras que la salida C representa el acarreo generado por la suma de los dos bits de entrada.
 
 Se han han elaborado compuertas lógicas las cuales conformaran el medio sumador. Este estara conformado por:
