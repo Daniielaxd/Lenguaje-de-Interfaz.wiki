@@ -179,7 +179,7 @@ Por ejemplo:
 > AAM: Ajuste ASCII para la división.
 > DIV bl: Esta instrucción divide los valores almacenados en los registros AX y BL.
 
-**2.10 Manipulación de la pila**
+# 2.10 Manipulación de la pila
 
 En ensamblador, la pila es un conjunto de espacios de memoria reservados para proporcionar un espacio de almacenamiento temporal mientras el programa se está ejecutando.
 
