@@ -314,10 +314,10 @@ En esta práctica se tratara de obtener el resultado de una división dos númer
 
 Se utiliza para realizar operaciones de división en una computadora.
 
-**section.bss **
+* **section.bss **
 Se utiliza para reservar espacio en memoria para la variable 'resultado'.
 
-**section.text **
+* **section.text **
 Se encuentra el código principal después de esta linea y se indican las instrucciones que se van a realizar paso por paso.
 
 * **global_start**
@@ -363,3 +363,149 @@ Los resultados de esta practica fueron los esperados, ya que concluyó de buena 
 ## Conclusiones
 Es un programa muy sencillo y fácil de realizar, aunque un poco complicado a la vez ya que su complejidad radica en tener que convertir el resultado a su representación en ASCII.
 
+# Práctica No. 7 - Desplazamiento a la izquierda
+
+## Resumen
+
+La práctica consiste en mover un bit a la izquierda una cantidad determinada de veces, según el operando fuente y mostrar los resultados en la consola para entender su funcionamiento. 
+
+## Objetivo
+
+El objetivo es comprender la instrucción de desplazamiento ya sea a la derecha o izquierda y su aplicación en el conocimiento previo y actual.
+
+## Introducción
+
+La práctica se basa en instrucciones previamente vistas para mover un bit hacia un lado n cantidad de veces y reflejar el resultado cambiado. 
+La instrucción "shl" (shift left), realiza una operación aritmética que desplaza los bits hacia la izquierda y rellena los espacios vacíos con ceros.
+
+## Metodología
+![image](https://user-images.githubusercontent.com/80478340/222879367-762eaf5d-44c2-494d-97e4-733422c023fd.png)
+
+* En esta oportunidad, se continúa utilizando instrucciones básicas que ya se han visto en prácticas anteriores, por lo tanto, no se explicarán con detalles.
+* Se traslada el número 2 al registro ebx.
+* Se ejecuta la instrucción SHL para desplazar un byte hacia la izquierda. Esto implica multiplicar el valor de ebx por 2^2 (4), por lo que ahora ebx almacena el valor 8.
+* Se agrega el valor 48 para convertir el valor de ebx a su equivalente en ASCII.
+* Se utilizan las instrucciones estándar para imprimir el resultado en la consola.
+* Por último, se finaliza la ejecución del programa.
+* Shl se utiliza para realizar el desplazamiento a la izquierda del byte.
+
+## Resultados
+![image](https://user-images.githubusercontent.com/80478340/222879193-7143ad27-1969-4ce4-8b60-2f570975f123.png)
+
+Se obtiene el resultado esperado y se muestra en la consola un número 8, el cual es el resultado del desplazamiento hacia la izquierda en un byte del valor 2 almacenado en el registro ebx.
+
+## Análisis
+
+Se logró obtener el resultado esperado sin dificultades significativas, ya que la instrucción de desplazamiento a la izquierda es relativamente fácil de comprender y aplicar. Como resultado, se alcanzó el objetivo de la práctica, lo que nos permite tener una mejor comprensión del desplazamiento de bytes hacia la izquierda.
+
+## Conclusiones
+
+Estas prácticas son útiles para verificar que se han dominado los conocimientos básicos, lo que facilita la comprensión de nuevas instrucciones. En este caso, la instrucción de desplazamiento a la izquierda resultó ser fácil de comprender y aplicar sin mayores dificultades.
+
+# Práctica No. 8 - Desplazamiento a la derecha
+
+## Resumen
+
+En esta práctica, se llevará a cabo el desplazamiento hacia la derecha de un bit en una cantidad determinada de veces, según lo indique el operando fuente. Además, se mostrarán en la consola los resultados obtenidos, con el objetivo de comprender el funcionamiento de la instrucción de desplazamiento y aplicar los conocimientos previos para su mejor entendimiento.
+
+## Introducción
+
+En esta práctica se emplearán instrucciones ya conocidas en prácticas anteriores. Se llevará a cabo el desplazamiento hacia un lateral de un bit en una cantidad determinada, con el fin de mostrar los cambios que se producirán en el resultado final.
+
+La instrucción "shr" (shift right) es una operación aritmética que desplaza los bits de un operando hacia la derecha y completa los bits vacíos con ceros o unos, dependiendo del valor del bit más significativo antes del desplazamiento.
+
+## Metodología
+
+![image](https://user-images.githubusercontent.com/80478340/222879302-6157dc0e-bf60-4d35-aa91-4d05b93c933b.png)
+
+* En este caso, se están utilizando instrucciones básicas previamente aprendidas en prácticas anteriores, pero con la adición de un par de líneas más para imprimir el salto de línea y el retorno de carro. 
+* Para ello, se declara una variable llamada "ln" en la sección .data que contiene los valores de salto de línea (10) y retorno de carro (13). 
+* También se define una constante que especifica la longitud de estos caracteres. 
+* Luego, se asigna el valor 8 al registro ebx y se realiza un desplazamiento hacia la derecha en un byte utilizando la instrucción SHL, lo que divide el valor de ebx por 2 y lo deja con el valor de 4.
+* A continuación, se agrega 48 al resultado de ebx para convertirlo a su equivalente en ASCII. 
+* Finalmente, se imprimen las instrucciones típicas para mostrar el resultado en la consola, incluyendo el salto de línea y el retorno de carro definidos previamente. 
+* La variable "ln" se imprime en la pantalla utilizando la longitud especificada por "lonln". Por último, el programa finaliza.
+
+## Resultados
+![image](https://user-images.githubusercontent.com/80478340/222879320-385128c6-32e8-486c-a24d-779a3a8faebd.png)
+
+En esta práctica, se llevo a cabo el desplazamiento hacia la derecha de un bit en una cantidad determinada de veces, según lo indique el operando fuente. Además, se mostrarán en la consola los resultados obtenidos, con el objetivo de comprender el funcionamiento de la instrucción de desplazamiento y aplicar los conocimientos previos para su mejor entendimiento.
+
+## Análisis
+
+Al igual que en la práctica anterior, el resultado fue el esperado y sin obtener complicaciones, se logro completar la práctica en poco tiempo.
+
+## Conclusiones
+
+Al completar la práctica anterior, esta desde luego no fue para nada complicada ya que en esencia es la misma práctica, solo que esta vez recorriendo hacia la derecha el byte, en lugar de hacia la izquierda. Aplicando correctamente ambos desplazamientos sin demasiada complejidad y completando el objetivo de dicha práctica.
+
+# Práctica No. 9 - Rotación a la izquierda
+
+## Resumen
+En esta práctica se enseña el uso de la instrucción de rotación, la cual puede ser aplicada tanto a la izquierda como a la derecha, similar a la instrucción de desplazamiento. Se mostrarán los efectos que produce al utilizarla con algunos registros que contienen algún número.
+
+## Objetivo
+El objetivo de esta práctica es comprender el funcionamiento de la instrucción de rotación. Se utilizarán conocimientos previos para reforzar y comprender dicha instrucción, así como para adquirir nuevos conocimientos.
+
+## Introducción
+En esta práctica se utilizarán varias instrucciones vistas en prácticas anteriores. Se rotará un byte hacia la izquierda, el cual tiene un valor inicial, utilizando la instrucción "rol". Se imprimirá el resultado final en la consola para observar el efecto de dicha rotación.
+
+La instrucción "rol" (rotate left) es una operación aritmética que desplaza los bits de un operando hacia la izquierda y traslada el bit más significativo al bit menos significativo. Si se produce un acarreo (carry), el bit menos significativo se establece en 1, de lo contrario se establece en 0.
+
+## Metodología 
+
+![image](https://user-images.githubusercontent.com/80478340/222879001-c3b8d272-2438-4455-a3a8-e086df3433f1.png)
+
+En la sección de datos del programa se definen: 
+
+* Salto de línea con retorno de carro. 
+* Se reserva un byte en la sección siguiente para almacenar el resultado de una rotación a la izquierda de un byte inicial de 128 utilizando la instrucción "rol bl, 1". 
+* Se suma un 48 al resultado para convertirlo en su equivalente en ASCII. 
+* Se imprimen los salto de línea con retorno de carro. 
+* Finalmente, se llama al sistema para salir del programa. 
+
+## Resultados
+
+![image](https://user-images.githubusercontent.com/80478340/222878987-50995f1e-f092-4a33-94aa-69931f0c78d0.png)
+
+Los resultados obtenidos de imprimir las diferentes cadenas de caracteres y el resultado de rotar un byte hacia la izquierda.
+
+# Práctica No. 10 - Rotación a la derecha
+
+## Resumen
+
+En esta práctica se muestra el funcionamiento de la instrucción de rotación, dicha instrucción puede ser aplicada tanto a la izquierda como a la derecha al igual que la instrucción de desplazamiento. Mostrando los efectos que aplica al usarlo con algunos registros que contienen algún número.
+
+## Objetivo
+
+Comprender el funcionamiento de la instrucción de rotación. Aplicando conocimientos pasados para reforzar y comprender dichos conocimientos y, adquiriendo otros nuevos.
+
+Introducción
+
+Se ejecutarán varias instrucciones vistas en prácticas pasadas, donde en esta ocasión se tratará de rotar un byte hacia la derecha que tiene un valor inicial utilizando la instrucción "ror", dicho resultado final será impreso a través de consola para conocer el efecto que tuvo dicha rotación.
+
+La instrucción "ror" (rotate right), es una operación aritmética que desplaza los bits de un operando hacia la derecha y traslada el bit menos significativo al bit más significativo. Si se produce un acarreo (carry), el bit más significativo se establece en 1, de lo contrario se establece en 0.
+
+# Metodología 
+
+![image](https://user-images.githubusercontent.com/80478340/222878643-5a4cb12d-b68a-4c61-996a-b7b5517cf34f.png)
+
+* En esta práctica, se definen un salto de línea con un retorno de carro. 
+* En la siguiente sección, se reserva un byte para almacenar el resultado de la rotación. Un byte con un valor inicial de 128 se rota a la derecha usando la instrucción "ror bl, 1".
+* 48 se suma al resultado para obtener su equivalente ASCII. 
+* El salto de línea con el retorno de carro. 
+* Finalmente, se realiza una llamada al sistema para salir del programa. 
+
+# Resultados 
+
+![image](https://user-images.githubusercontent.com/80478340/222878684-0beffa16-4a65-4029-8187-ba3e6ba41d23.png)
+
+Similar a la práctica anterior, se obtuvo el resultado esperado de manera sencilla y se cumplió el reto propuesto, para mostrar información útil al imprimir el resultado final. Se comprendió mejor el funcionamiento de la instrucción de rotación y se adquirieron más habilidades en lenguaje ensamblado para resolver pequeños problemas.
+
+# Análisis 
+
+El resultado obtenido cumplió con las expectativas y  mostrar información útil en la consola. La instrucción de rotación se aplicó sin complicaciones y se observan sus efectos en el resultado final.
+
+# Conclusiones 
+
+Con estas prácticas se mejoraron el conocimiento y las habilidades en lenguaje ensamblado, comprendiendo mejor el funcionamiento de la instrucción de rotación y cómo puede aplicarse en diferentes situaciones. Es importante seguir practicando y resolviendo pequeños problemas para mejorar la comprensión del lenguaje y desarrollar habilidades en su uso.
