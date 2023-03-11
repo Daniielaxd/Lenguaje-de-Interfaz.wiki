@@ -552,15 +552,15 @@ El siguiente código en lenguaje ensamblador tiene como función presentar una f
 **Msg2 y Msg3 y el número** realizan lo mismo que las anteriores, pero para imprimir los mensajes ingresado por el usuario.
 ** mov eax, 1; mov ebx, 0; int 0x80** realizan una llamada al sistema para salir del programa, devolviendo el valor 0 al sistema operativo.
 
-### Resultados
+## Resultados
 
 ![image](https://user-images.githubusercontent.com/80478340/224458793-af584481-c012-44c6-93ec-4743edb9e522.png)
 
-### Análisis
+## Análisis
 
 En términos generales, este código es una buena manera de empezar a entender cómo se realizan operaciones de entrada y salida en lenguaje ensamblador. Los resultados obtenidos fueron satisfactorios, ya que se logró imprimir el mensaje en la consola según el número ingresado por el usuario. Sin embargo, para comprender programas más complejos es necesario prestar más atención y seguir aprendiendo sobre el tema.
 
-### Conclusiones
+## Conclusiones
 
 El código nos proporciona una guía sobre cómo leer un número ingresado por el usuario en la consola. Para ello, se establecen variables en la sección de datos para almacenar los mensajes y el número, y se usan llamadas al sistema para imprimirlos y leer el número ingresado.
 
