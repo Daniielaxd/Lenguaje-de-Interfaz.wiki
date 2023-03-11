@@ -509,3 +509,59 @@ El resultado obtenido cumplió con las expectativas y  mostrar información úti
 # Conclusiones 
 
 Con estas prácticas se mejoraron el conocimiento y las habilidades en lenguaje ensamblado, comprendiendo mejor el funcionamiento de la instrucción de rotación y cómo puede aplicarse en diferentes situaciones. Es importante seguir practicando y resolviendo pequeños problemas para mejorar la comprensión del lenguaje y desarrollar habilidades en su uso.
+
+# Práctica No. 11 - Entrada de datos en consola
+
+## Resumen
+
+En este código, se le permite al usuario ingresar un número y se mostrara en la pantalla un mensaje que indica dicho número. Con este fin, se establecen variables para guardar los mensajes y el número en la sección de datos. A continuación, se emplean llamadas al sistema para imprimir los mensajes y leer el número que ha ingresado el usuario.
+
+## Objetivo
+
+Desarrollar un programa que sea más completo y que permita realizar operaciones matemáticas básicas utilizando los números que el usuario ha ingresado.
+
+## Introducción
+
+El siguiente código en lenguaje ensamblador tiene como función presentar una forma sencilla para que el usuario ingrese un número y se muestre en la pantalla junto con un mensaje previamente establecido. El programa se ejecutará en la consola y hará uso de llamadas al sistema para manejar la entrada y salida de datos.
+
+## Metodología
+
+![image](https://user-images.githubusercontent.com/80478340/224458620-8435483f-5f3d-458e-ae3e-589013943b97.png)
+
+![image](https://user-images.githubusercontent.com/80478340/224458692-8e909467-1e33-4b71-915b-aef04a256f32.png)
+
+![image](https://user-images.githubusercontent.com/80478340/224458717-f8de4d97-fbf4-45ad-945c-12260c245d4c.png)
+
+### Sección de datos
+
+**Msg1:** Contiene el mensaje "Introducir un numero" y un carácter de nueva línea (representado por 10 en código ASCII).
+**Msg1Len:** Esta constante almacena la longitud de la cadena Msg1.
+**Msg2:** Contiene el mensaje "El numero que ingresaste es: ".
+**Msg2Len:** Esta constante almacena la longitud de la cadena Msg2.
+**Msg3:** Es un carácter de nueva línea (representado por 10 en código ASCII).
+**numero:** Es una variable que se utiliza para almacenar el número ingresado por el usuario.
+
+### Sección de texto
+
+**_start.** ES EL punto de entrada del programa.
+**mov eax, 4** carga el valor 4 en el registro eax, que indica que se va a realizar una llamada al sistema para imprimir un mensaje en la salida estándar.
+**mov ebx, 1** carga el valor 1 en el registro ebx, que indica que se va a imprimir en la salida estándar (stdout).
+**mov ecx, Msg1 **carga la dirección de memoria de la cadena Msg1 en el registro ecx, que es el argumento que se pasa a la llamada al sistema.
+**mov edx, Msg1Len** carga el valor de la constante Msg1Len en el registro edx, que indica la longitud del mensaje a imprimir.
+**int 0x80** realiza la llamada al sistema para imprimir el mensaje en la salida estándar.
+**Msg2 y Msg3 y el número** realizan lo mismo que las anteriores, pero para imprimir los mensajes ingresado por el usuario.
+** mov eax, 1; mov ebx, 0; int 0x80** realizan una llamada al sistema para salir del programa, devolviendo el valor 0 al sistema operativo.
+
+### Resultados
+
+![image](https://user-images.githubusercontent.com/80478340/224458793-af584481-c012-44c6-93ec-4743edb9e522.png)
+
+### Análisis
+
+En términos generales, este código es una buena manera de empezar a entender cómo se realizan operaciones de entrada y salida en lenguaje ensamblador. Los resultados obtenidos fueron satisfactorios, ya que se logró imprimir el mensaje en la consola según el número ingresado por el usuario. Sin embargo, para comprender programas más complejos es necesario prestar más atención y seguir aprendiendo sobre el tema.
+
+### Conclusiones
+
+El código nos proporciona una guía sobre cómo leer un número ingresado por el usuario en la consola. Para ello, se establecen variables en la sección de datos para almacenar los mensajes y el número, y se usan llamadas al sistema para imprimirlos y leer el número ingresado.
+
+Esta implementación puede ser una buena base para construir programas más avanzados que involucren la entrada y salida de datos. Aunque es importante destacar que puede ser necesario dedicar tiempo adicional para comprender y mejorar las habilidades en su uso.
