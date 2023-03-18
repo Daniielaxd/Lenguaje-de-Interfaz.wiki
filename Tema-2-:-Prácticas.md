@@ -565,3 +565,113 @@ En términos generales, este código es una buena manera de empezar a entender c
 El código nos proporciona una guía sobre cómo leer un número ingresado por el usuario en la consola. Para ello, se establecen variables en la sección de datos para almacenar los mensajes y el número, y se usan llamadas al sistema para imprimirlos y leer el número ingresado.
 
 Esta implementación puede ser una buena base para construir programas más avanzados que involucren la entrada y salida de datos. Aunque es importante destacar que puede ser necesario dedicar tiempo adicional para comprender y mejorar las habilidades en su uso.
+
+# Práctica No. 12 - Salto incondicional
+
+## Resumen:
+El siguiente programa en lenguaje ensamblador tiene dos cadenas de caracteres y dos etiquetas. Una de las etiquetas tiene una instrucción de salto incondicional. El programa imprime la segunda cadena y luego sale usando llamadas al sistema por medio de la interrupción 0x80. Este programa sirve para introducirnos al tema de los saltos condicionales e incondicionales.
+
+## Objetivo:
+El objetivo de esta practica es aprender y demostrar cómo funcionan los saltos condicionales e incondicionales.
+
+## Introducción:
+En lenguaje ensamblador, la instrucción "jmp" es usada para transferir el control del programa a otra sección de código. Esta instrucción puede ser incondicional o condicional, lo que significa que el salto sólo se hace si se cumple cierta condición. Saber cómo usar correctamente la instrucción "jmp" es crucial en la programación en lenguaje ensamblador porque permite crear estructuras de control de flujo del programa y mejorar la eficiencia del código.
+
+## Metodología
+![image](https://user-images.githubusercontent.com/80478340/226087170-9916ae6a-501f-4a23-b270-f0d1199d518f.png)
+![image](https://user-images.githubusercontent.com/80478340/226087188-c5379609-91ea-4ff1-925d-b1f0145ab10f.png)
+
+* El programa comienza con una sección de datos donde se definen dos cadenas de texto, "Etiqueta 1" y "Etiqueta 2", cada una seguida de caracteres de salto de línea y retorno de carro. Las longitudes de ambas cadenas se definen como constantes usando la directiva "equ".
+* La sección "bss", que es un área de memoria reservada para datos no inicializados. En este programa, se reserva memoria adicional aunque no se usa.
+* La sección "text" contiene el código principal del programa, con la función "_start" como inicio. La primera instrucción es un salto incondicional a la etiqueta2.
+* La función etiqueta1 imprime la cadena "Etiqueta 1", mientras que la función etiqueta2 imprime la cadena "Etiqueta 2". Ambas funciones utilizan la misma secuencia de instrucciones para imprimir en la pantalla: cargan los registros adecuados y llaman a la función de sistema "write" usando "int 0x80".
+* Después de imprimir ambas cadenas, el programa llama a la función "exit" para finalizar la ejecución.
+
+## Resultados
+
+![image](https://user-images.githubusercontent.com/80478340/226087245-e21af471-a9b6-40a9-a2d8-c347e0c38ecd.png)
+
+## Análisis
+La práctica se llevó a cabo con éxito, demostrando el funcionamiento de los saltos incondicionales de una manera sencilla pero efectiva.
+
+## Conclusión 
+
+Este código muestra cómo utilizar la instrucción "jmp" y las etiquetas en lenguaje ensamblador para realizar tareas específicas en un programa, como saltar a una sección de código en particular. Este ejemplo proporciona una buena introducción al uso de estas instrucciones y etiquetas, lo que puede ser útil para tareas más complejas en futuros proyectos de programación en ensamblador.
+
+# Práctica No. 13 - Salto condicional
+
+## Resumen
+En esta práctica se presenta un programa en lenguaje ensamblador que realiza una operación de división entre dos números y muestra el resultado en la pantalla. La particularidad de este programa es que utiliza saltos condicionales para verificar si el segundo número es cero antes de realizar la división y mostrar un mensaje de error en caso de ser así.
+
+## Objetivo
+El objetivo de esta práctica es aprender y demostrar el uso de saltos condicionales en ensamblador, los cuales permiten tomar decisiones basadas en comparaciones entre valores.
+
+## Introducción
+Los saltos condicionales son instrucciones que se utilizan en el control de flujo de un programa para desviar el proceso a una dirección de memoria específica si se cumple una determinada condición. En esta práctica, se utiliza la instrucción "Jump if Equal" para comprobar si el segundo número es cero antes de realizar la división, evitando así errores en el programa.
+
+## Metodología
+![image](https://user-images.githubusercontent.com/80478340/226087509-855fbf74-3496-415d-8ffd-1d60af4009e5.png)
+![image](https://user-images.githubusercontent.com/80478340/226087299-8aa683e1-34c2-4ed4-9b15-de5282f0112d.png)
+
+* El programa comienza definiendo una cadena de caracteres llamada "msg" en la sección .data, que contiene un mensaje de error que se mostrará si el segundo número en la división es igual a cero. La longitud de la cadena "msg" se almacena en la variable "lonmsg". 
+* En la sección .bss se reserva un byte de memoria para almacenar el resultado de la división.
+* En la sección .text del programa, la etiqueta "_start" indica el inicio del programa. Se mueven los valores necesarios a los registros para realizar la división. Específicamente, se mueve el valor 0  al registro ebx, que es el divisor. 
+* Se realiza una comparación para determinar si el divisor es cero. Si esto ocurre, el programa salta a la etiqueta "escero" para mostrar el mensaje de error.
+* Si el divisor no es cero, se ejecuta la instrucción "div ebx" para realizar la división del valor almacenado en el registro eax por el valor en ebx. 
+* Se convierte el resultado de la división en un carácter ASCII correspondiente al dígito numérico obtenido, sumando 48 al registro ebx. 
+* El resultado se almacena en la memoria reservada en la sección .bss.
+* Después, se usa la interrupción 0x80 para mostrar el resultado en la pantalla. En particular, se mueve el valor 4 al registro eax para indicar que se utilizará la función de salida estándar (stdout). 
+* Se mueve el valor 1 al registro ebx para indicar que se escribirá en la salida estándar, y se mueve la dirección de memoria de la variable "resultado" al registro ecx para obtener el valor del resultado. 
+* Se mueve el valor 1 al registro edx para indicar que se escribirá un byte en la salida estándar.
+* Si el divisor es cero, el programa salta a la etiqueta "escero", donde se utilizan instrucciones similares para mostrar el mensaje de error.
+* Una vez que se ha mostrado el resultado o el mensaje de error, el programa salta a la etiqueta "salir". Allí, se utilizan instrucciones para finalizar el programa. 
+* Se mueve el valor 1 al registro eax para indicar que se utilizará la función de salida de programa. Se mueve el valor 0 al registro ebx para indicar que el programa ha finalizado correctamente.
+* Finalmente, se utiliza la interrupción 0x80 para salir del programa.
+
+## Resultados
+![image](https://user-images.githubusercontent.com/80478340/226087571-7dc91364-0073-4027-aecc-5ae2c866dae4.png)
+
+## Análisis
+Se evaluó el comportamiento de los saltos condicionales y su impacto en situaciones específicas para modificar el flujo del programa y lograr su objetivo. En este caso, el código en ensamblador demuestra cómo utilizar diversas instrucciones y técnicas para crear un programa simple pero útil. Se utilizan saltos condicionales para evitar la división por cero y dirigir el flujo del programa en consecuencia.
+
+## Conclusiones
+Este ejemplo destaca cómo aplicar técnicas de programación en ensamblador para crear programas básicos y funcionales
+
+# Práctica No. 14 - División con entrada de datos
+
+## Resumen 
+En esta práctica se presenta un pequeño programa en lenguaje ensamblador que tiene como objetivo solicitar al usuario un dividendo, realizar la división correspondiente y mostrar el resultado obtenido. Si el divisor es cero, el programa mostrará un mensaje de error. Para llevar a cabo esta tarea, el código utiliza varias llamadas al sistema que permiten la interacción con el usuario y la realización de las operaciones matemáticas requeridas.
+
+## Objetivo
+El propósito de este programa es demostrar cómo se pueden utilizar diferentes llamadas al sistema y técnicas en ensamblador para crear un programa funcional que realice una tarea específica. En este caso, se muestra cómo interactuar con el usuario y realizar operaciones matemáticas sencillas de manera efectiva y con manejo de errores.
+
+## Introducción
+El programa se enfoca en la interacción con el usuario para solicitar datos de entrada, realizar la operación matemática y mostrar el resultado correspondiente. Además, se debe controlar la situación en la que el divisor sea cero, lo que requiere el uso de saltos condicionales y manejo de excepciones. En resumen, este programa es una muestra de cómo utilizar diferentes técnicas de programación en ensamblador para lograr un objetivo específico.
+
+## Metodología
+![image](https://user-images.githubusercontent.com/80478340/226087975-dd1f95ac-8a04-4857-96fc-ad3f6816bb91.png)
+![image](https://user-images.githubusercontent.com/80478340/226087986-3c4fd354-9716-4235-adec-30ecfbfdca93.png)
+![image](https://user-images.githubusercontent.com/80478340/226087995-bd46626f-d391-4f0b-95dd-7e1f99017ba2.png)
+
+* El archivo de sección ".data" contiene dos cadenas de caracteres, "msg1" y "msg2". La primera cadena, "msg1", se utiliza para solicitar al usuario que ingrese un número a ser dividido. La etiqueta "lnmsg1" se utiliza para calcular la longitud de la cadena "msg1". 
+* La segunda cadena, "msg2", se utiliza para informar al usuario si el divisor es cero y no se puede realizar la división. La etiqueta "lnmsg2" se utiliza para calcular la longitud de "msg2".
+* La sección ".bss" contiene dos variables, "num" y "resultado", ambas con una longitud de un byte para almacenar el número ingresado por el usuario y el resultado de la división.
+* La sección ".text" es donde se encuentra el código real. El programa comienza en la etiqueta "_start". El primer paso es mostrar el mensaje "Ingrese el dividendo:" al usuario usando la llamada al sistema "write". 
+* El descriptor de archivo "1" se utiliza para enviar la salida al terminal del usuario, la cadena de caracteres se encuentra en "msg1", y su longitud se encuentra en "lnmsg1".
+* El programa solicita al usuario que ingrese un número utilizando la llamada al sistema "read". 
+* El descriptor de archivo "1" se utiliza para leer la entrada del usuario desde el teclado. El número ingresado por el usuario se almacena en la ubicación de memoria "num" y se lee solo un byte ya que se espera que el usuario ingrese un solo dígito.
+* A continuación, se convierte el valor ingresado en "num" de ASCII a su valor numérico real mediante la resta de 48 del valor ASCII del dígito '0'. 
+* El programa verifica si el divisor es cero. Si el divisor es cero, se muestra un mensaje de error utilizando la llamada al sistema "write" con la cadena de caracteres "msg2" y su longitud "lnmsg2". Si el divisor no es cero, se realiza la división utilizando la instrucción "div".
+* El resultado se almacena en el registro "eax", que luego se convierte de vuelta a ASCII agregando 48 al valor. El resultado convertido se almacena en la ubicación de memoria "resultado". 
+* Se muestra el resultado al usuario usando la llamada al sistema "write", la ubicación de memoria "resultado", y su longitud.
+* El programa luego salta a la etiqueta "salir" y finaliza con la llamada al sistema "exit". En resumen, el programa solicita al usuario un dividendo, realiza la división y muestra el resultado en pantalla, manejando la situación en la que el divisor es cero.
+
+## Resultados
+![image](https://user-images.githubusercontent.com/80478340/226087895-55ffa44d-9de6-4465-8af2-c7030f4d66c6.png)
+
+
+## Análisis
+Esta práctica permite aplicar conocimientos previos de programación en ensamblador para crear un programa que realiza tareas específicas utilizando llamadas al sistema y operaciones aritméticas simples. Aunque puede parecer sencilla, la práctica requiere un conocimiento detallado de cómo funciona el sistema operativo y cómo interactúa con el hardware.
+
+## Conclusiones
+El programa es un ejemplo práctico de cómo se puede utilizar el lenguaje ensamblador para interactuar directamente con la CPU y el sistema operativo. Es una herramienta útil para comprender la interacción entre el hardware y el software y para aprender cómo se pueden realizar tareas precisas y específicas utilizando el ensamblador.
