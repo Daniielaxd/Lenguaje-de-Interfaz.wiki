@@ -121,8 +121,8 @@ En el lenguaje ensamblador, las operaciones lógicas son aquellas que operan con
 
 ## Análisis
 
-En esta práctica hemos utilizado conocimientos previos y recientes para resolver un problema sencillo y fácil de analizar, obteniendo los resultados esperados y cumpliendo el objetivo inicial establecido.
+esta práctica ha permitido aplicar conocimientos previos sobre operaciones lógicas y saltos condicionales en lenguaje ensamblador para resolver una pequeña problemática. Al utilizar estos conceptos de manera práctica, se ha logrado determinar si un número es par o impar y mostrar el resultado por pantalla. Esto demuestra cómo el lenguaje ensamblador puede ser utilizado para resolver problemas específicos y cómo las operaciones lógicas y los saltos condicionales pueden ser herramientas útiles en el proceso.
 
 ## Conclusiones
 
-En conclusión, esta práctica es un ejemplo práctico de cómo se pueden utilizar operaciones lógicas para resolver ciertos problemas en lenguaje ensamblador. El código demuestra cómo se puede utilizar la operación lógica AND para verificar si un número es par o impar, y luego utilizar saltos condicionales para saltar a diferentes etiquetas según el resultado obtenido.
+En conclusión, esta práctica es un buen ejemplo de cómo utilizar las operaciones lógicas y saltos condicionales en lenguaje ensamblador para resolver problemas específicos. En este caso, se utilizó la operación lógica AND para determinar si un número es par o impar y luego se usaron saltos condicionales para dirigir el flujo del programa a diferentes etiquetas según el resultado obtenido. Es importante comprender la utilidad de estas técnicas en la programación de bajo nivel y cómo se pueden aplicar en diferentes contextos para resolver problemas específicos.
