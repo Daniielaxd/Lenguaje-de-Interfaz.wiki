@@ -197,7 +197,7 @@ El siguiente esquema muestra el proceso que sigue el código:
 * Después de salir del bucle, el valor ASCII correspondiente a "eax" se agrega a la variable "resultado", y se imprime en la consola utilizando la llamada al sistema "int 0x80".
 * Finalmente, el programa sale mediante otra llamada al sistema "int 0x80".
 
-Resultados## 
+## Resultados
 ![image](https://user-images.githubusercontent.com/80478340/233766616-4494ab28-b1f6-41d4-bf14-b1673e9299db.png)
 
 ## Análisis
