@@ -205,3 +205,66 @@ Conocer más acerca de este tema resulta sencillo en la teoría y en la práctic
 
 ## Conclusiones
 En resumen, el código utiliza estructuras de control como el bucle for y operaciones aritméticas para realizar tareas específicas de manera eficiente. Aunque puede ser complejo para los programadores que no estén familiarizados con el lenguaje ensamblador, es útil para aplicaciones de bajo nivel y alto rendimiento debido a su capacidad de controlar directamente el hardware y la memoria del sistema. Con los conocimientos actuales, se puede comprender este tema sin dificultades significativas.
+
+# Práctica No. 6 - Procedimiento
+
+## Resumen
+
+En este ejercicio se explorará el comportamiento de los procedimientos en lenguaje ensamblador mediante la impresión de un mensaje, con el fin de observar su impacto en el flujo de ejecución del programa y cómo pueden ser útiles para la reutilización de código o para evitar la repetición innecesaria de código.
+
+## Objetivo
+Entender cómo funcionan los procedimientos en NASM y utilizarlos para solucionar un problema específico.
+
+## Introducción
+Los procedimientos son fragmentos de código que tienen la capacidad de ejecutar una tarea específica y se emplean para organizar programas de mayor envergadura en secciones más manejables y reutilizables. Son beneficiosos para crear programas más modulares y fáciles de mantener, ya que pueden ser definidos una sola vez y empleados en distintas secciones del programa. De igual forma, los procedimientos hacen que el código sea más legible, puesto que los bloques de código repetitivos pueden ser incluidos en procedimientos con nombres descriptivos.
+
+## Metodología
+
+![image](https://user-images.githubusercontent.com/80478340/235284873-024be1a4-8f12-46a1-9de0-e87934df5d5f.png)
+![image](https://user-images.githubusercontent.com/80478340/235284887-e0f9bce2-e0e1-4f19-81f7-edbab1759cf3.png)
+
+* En la sección .data del código, se definen dos mensajes (msg1 y msg2) que contienen caracteres especiales de nueva línea y retorno de carro, y se finalizan con un byte nulo para indicar su final. 
+* La longitud de cada mensaje se calcula usando la directiva equ y la etiqueta $, que representa la dirección actual en la que se encuentra el ensamblador.
+* En la sección .text, se define la etiqueta "imprime", que utiliza la llamada al sistema write para imprimir el mensaje en la consola, mediante la interrupción 0x80 del kernel de Linux. La instrucción "ret" se utiliza para regresar el control al llamador después de la ejecución del bloque de código.
+* En la etiqueta _start, se carga la dirección del mensaje msg1 en el registro ecx y su longitud en edx. Luego, se llama a la etiqueta imprime para imprimir el mensaje msg1 en la consola. Después, se carga el valor 1 en el registro eax para indicar la llamada al sistema exit, se carga el valor 0 en el registro ebx y se realiza una interrupción 0x80 para finalizar el programa.
+
+## Resultados
+![image](https://user-images.githubusercontent.com/80478340/235284937-17b0e70e-0753-4be7-bfae-66efb60b06cc.png)
+
+## Análisis
+El resultado final obtenido fue el esperado, logrando imprimir un mensaje en la consola y demostrando el uso y funcionamiento de los procedimientos en NASM. La sección .data se utilizó para definir los mensajes con caracteres especiales y la sección .text se utilizó para definir la etiqueta "imprime" que imprime los mensajes en la consola. La etiqueta _start se utilizó para cargar la dirección y longitud del mensaje en los registros, llamar a la etiqueta "imprime" y finalizar el programa.
+
+## Conclusiones
+El uso de procedimientos ofrece múltiples ventajas, incluyendo modularidad, legibilidad y reutilización del código. Los procedimientos permiten encapsular bloques de código repetitivos en una única función con un nombre descriptivo, lo que hace que el código sea más legible y fácil de mantener. Además, los procedimientos pueden ser definidos una sola vez y reutilizados en diferentes partes del programa, lo que ahorra tiempo y esfuerzo en la programación. En conclusión, el uso de procedimientos es fundamental para desarrollar programas eficientes y escalables en NASM.
+
+# Práctica No. 7 - Macro
+
+## Resumen
+En esta práctica se utilizó el lenguaje de ensamblador NASM para imprimir mensajes en la consola utilizando las llamadas al sistema proporcionadas por el sistema operativo. Además, se utilizó una macro definida por el usuario para simplificar la impresión de mensajes en la consola.
+
+## Objetivo
+Conocer y aplicar los Macros en NASM facilitando la impresión de mensajes.
+
+## Introducción
+Los macros son una característica importante en la programación en ensamblador que permiten la definición de código reutilizable. En esta práctica, se demostró cómo utilizar una macro definida por el usuario para simplificar la impresión de mensajes en la consola. El uso de macros puede hacer que el código sea más legible y fácil de mantener, ya que encapsula el código repetitivo en una única función con un nombre descriptivo. En conclusión, el uso de macros es fundamental para desarrollar programas eficientes y escalables en NASM.
+
+## Metodología
+
+![image](https://user-images.githubusercontent.com/80478340/235284841-c677ecd5-fa2e-44f2-859a-a0cbde8e8a33.png)
+![image](https://user-images.githubusercontent.com/80478340/235284848-73beb0a5-f1be-4c98-909a-326ff318b020.png)
+
+* En la sección .data se definieron dos mensajes: msg1 y msg2. Luego se definió una macro "imprime" que utiliza la llamada al sistema write para imprimir los mensajes en la consola. La macro toma dos argumentos: la dirección del mensaje y la longitud del mensaje.
+* En la sección .text se llamó a la macro "imprime" dos veces para imprimir los mensajes msg1 y msg2 en la consola.
+* La macro "imprime" simplificó la impresión de mensajes en la consola al encapsular el código repetitivo en una única función con un nombre descriptivo. Esto hace que el código sea más legible y fácil de mantener.
+* El análisis del código y los resultados son correctos y muestran el uso de macros en NASM para simplificar la escritura de código y aumentar su legibilidad y mantenibilidad. 
+* Además, se observa el uso de la llamada al sistema write para imprimir mensajes en la consola y la definición de mensajes y longitudes en la sección .data. 
+* El uso de los códigos ASCII para indicar el salto de línea y retorno de carro es una buena práctica en programación en ensamblador. En resumen, el código y los resultados cumplen con el objetivo de la práctica y demuestran el uso de macros en NASM.
+
+## Resultados
+![image](https://user-images.githubusercontent.com/80478340/235284808-fbf032c8-fb75-4bff-a6fd-273f457d3e1c.png)
+
+## Análisis
+Los resultados fueron satisfactorios y se da cumplimiento al objetivo de la práctica.
+
+## Conclusiones
+El uso de macros puede mejorar significativamente la eficiencia y la legibilidad del código en ensamblador, especialmente cuando se trata de tareas repetitivas como la impresión de mensajes en la consola. Además, el uso de macros puede facilitar la reutilización del código y la mantenibilidad del mismo. Es importante tener en cuenta que el uso adecuado de macros requiere una planificación cuidadosa y una comprensión clara de las características y limitaciones de las mismas.
