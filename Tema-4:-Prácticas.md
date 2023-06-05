@@ -49,7 +49,8 @@ Recuerda que la disponibilidad y el soporte de los códigos de control de escape
 ## Metodología
 
 ![image](https://github.com/Daniielaxd/Lenguaje-de-Interfaz/assets/80478340/6f4c9ec4-6ea1-4f71-a0f3-d94405077a94)
-![image](https://github.com/Daniielaxd/Lenguaje-de-Interfaz/assets/80478340/569c988a-5066-4b02-9794-8684aadfc0fe)
+![image](https://github.com/Daniielaxd/Lenguaje-de-Interfaz/assets/80478340/608bc2c1-e8df-47c6-912e-1ab7a67b9e90)
+
 
 ### Definición de una macro:
 
